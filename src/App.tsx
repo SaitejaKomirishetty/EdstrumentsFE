@@ -1,35 +1,67 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+/**
+ * Main application component integrating FilterBuilder and DataTable
+ */
+import React, { useState } from 'react';
+import {
+    Container,
+    Typography,
+    Box,
+    CssBaseline,
+    ThemeProvider,
+    createTheme,
+} from '@mui/material';
+import { FilterBuilder } from './components/FilterBuilder/FilterBuilder';
+import { DataTable } from './components/DataTable/DataTable';
+import { mockEmployees } from './data/mockData';
+import { fieldConfigs } from './data/fieldConfigs';
+import { applyFilters } from './utils/filterEngine';
+import type { FilterCondition } from './types/filter.types';
+
+// Create Material UI theme
+const theme = createTheme({
+    palette: {
+        primary: {
+            main: '#1976d2',
+        },
+        secondary: {
+            main: '#dc004e',
+        },
+    },
+});
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [filteredData, setFilteredData] = useState(mockEmployees);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const handleFiltersApply = (filters: FilterCondition[]) => {
+        const result = applyFilters(mockEmployees, filters);
+        setFilteredData(result);
+    };
+
+    return (
+        <ThemeProvider theme={theme}>
+            <CssBaseline />
+            <Container maxWidth='xl' sx={{ py: 4 }}>
+                <Box sx={{ mb: 4, textAlign: 'center' }}>
+                    <Typography variant='h3' component='h1' gutterBottom>
+                        Dynamic Filter System
+                    </Typography>
+                    <Typography variant='body1' color='text.secondary'>
+                        A powerful, type-safe filter builder for data tables
+                    </Typography>
+                </Box>
+
+                <FilterBuilder
+                    fields={fieldConfigs}
+                    onFiltersApply={handleFiltersApply}
+                />
+
+                <DataTable
+                    data={filteredData}
+                    totalCount={mockEmployees.length}
+                />
+            </Container>
+        </ThemeProvider>
+    );
 }
 
-export default App
+export default App;
