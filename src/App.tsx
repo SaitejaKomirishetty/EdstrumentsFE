@@ -17,14 +17,138 @@ import { fieldConfigs } from './data/fieldConfigs';
 import { applyFilters } from './utils/filterEngine';
 import type { FilterCondition } from './types/filter.types';
 
-// Create Material UI theme
+// Create minimalist Material UI theme
 const theme = createTheme({
     palette: {
+        mode: 'light',
         primary: {
-            main: '#1976d2',
+            main: '#0f172a', // Slate 900
+            light: '#334155',
+            dark: '#020617',
         },
         secondary: {
-            main: '#dc004e',
+            main: '#64748b', // Slate 500
+            light: '#94a3b8',
+            dark: '#475569',
+        },
+        error: {
+            main: '#ef4444',
+            light: '#f87171',
+            dark: '#dc2626',
+        },
+        background: {
+            default: '#ffffff',
+            paper: '#ffffff',
+        },
+        text: {
+            primary: '#0f172a',
+            secondary: '#64748b',
+        },
+        divider: '#e2e8f0',
+    },
+    typography: {
+        fontFamily:
+            '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        h3: {
+            fontWeight: 600,
+            letterSpacing: '-0.025em',
+            color: '#0f172a',
+        },
+        h4: {
+            fontWeight: 600,
+            letterSpacing: '-0.025em',
+        },
+        h6: {
+            fontWeight: 600,
+            letterSpacing: '-0.01em',
+        },
+        button: {
+            textTransform: 'none',
+            fontWeight: 500,
+            letterSpacing: '0.01em',
+        },
+    },
+    shape: {
+        borderRadius: 6,
+    },
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 6,
+                    padding: '8px 16px',
+                    boxShadow: 'none',
+                    '&:hover': {
+                        boxShadow: 'none',
+                    },
+                },
+                contained: {
+                    boxShadow: 'none',
+                    '&:hover': {
+                        boxShadow: 'none',
+                        backgroundColor: '#334155',
+                    },
+                },
+                outlined: {
+                    borderColor: '#e2e8f0',
+                    color: '#0f172a', // Slate 900 text for better contrast
+                    '&:hover': {
+                        backgroundColor: '#f8fafc',
+                        borderColor: '#cbd5e1',
+                    },
+                },
+            },
+        },
+        MuiPaper: {
+            defaultProps: {
+                elevation: 0,
+            },
+            styleOverrides: {
+                root: {
+                    backgroundImage: 'none',
+                    border: '1px solid #e2e8f0',
+                },
+            },
+        },
+        MuiTextField: {
+            defaultProps: {
+                size: 'small',
+                variant: 'outlined',
+            },
+            styleOverrides: {
+                root: {
+                    '& .MuiOutlinedInput-root': {
+                        backgroundColor: '#fff',
+                        '& fieldset': {
+                            borderColor: '#e2e8f0',
+                        },
+                        '&:hover fieldset': {
+                            borderColor: '#cbd5e1',
+                        },
+                        '&.Mui-focused fieldset': {
+                            borderColor: '#0f172a',
+                            borderWidth: '1px',
+                        },
+                    },
+                },
+            },
+        },
+        MuiSelect: {
+            defaultProps: {
+                size: 'small',
+            },
+        },
+        MuiChip: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 4,
+                    fontWeight: 500,
+                },
+                filled: {
+                    backgroundColor: '#f1f5f9',
+                    color: '#475569',
+                },
+            },
         },
     },
 });
@@ -40,26 +164,48 @@ function App() {
     return (
         <ThemeProvider theme={theme}>
             <CssBaseline />
-            <Container maxWidth='xl' sx={{ py: 4 }}>
-                <Box sx={{ mb: 4, textAlign: 'center' }}>
-                    <Typography variant='h3' component='h1' gutterBottom>
-                        Dynamic Filter System
-                    </Typography>
-                    <Typography variant='body1' color='text.secondary'>
-                        A powerful, type-safe filter builder for data tables
-                    </Typography>
-                </Box>
+            <Box
+                sx={{
+                    minHeight: '100vh',
+                    bgcolor: 'background.default',
+                    py: 4,
+                    width: '100%',
+                    maxWidth: '100vw',
+                    overflowX: 'hidden',
+                }}
+            >
+                <Container maxWidth='xl' sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+                    <Box sx={{ mb: 5, textAlign: 'left' }}>
+                        <Typography
+                            variant='h3'
+                            component='h1'
+                            gutterBottom
+                            sx={{ fontWeight: 700, color: 'text.primary' }}
+                        >
+                            Employees
+                        </Typography>
+                        <Typography
+                            variant='body1'
+                            color='text.secondary'
+                            sx={{ fontSize: '1.1rem' }}
+                        >
+                            Manage and filter employee records
+                        </Typography>
+                    </Box>
 
-                <FilterBuilder
-                    fields={fieldConfigs}
-                    onFiltersApply={handleFiltersApply}
-                />
+                    <FilterBuilder
+                        fields={fieldConfigs}
+                        onFiltersApply={handleFiltersApply}
+                    />
 
-                <DataTable
-                    data={filteredData}
-                    totalCount={mockEmployees.length}
-                />
-            </Container>
+                    <Box sx={{ mt: 4 }}>
+                        <DataTable
+                            data={filteredData}
+                            totalCount={mockEmployees.length}
+                        />
+                    </Box>
+                </Container>
+            </Box>
         </ThemeProvider>
     );
 }

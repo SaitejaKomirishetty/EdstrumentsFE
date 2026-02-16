@@ -62,7 +62,7 @@ const cities = [
     'Portland',
 ];
 const states = ['CA', 'NY', 'TX', 'WA', 'MA', 'IL', 'CO', 'GA', 'OR'];
-const countries = ['USA'];
+const countries = ['USA', 'India', 'UK', 'Canada', 'Australia', 'Germany', 'France', 'Japan', 'China', 'Brazil'];
 
 const firstNames = [
     'John',

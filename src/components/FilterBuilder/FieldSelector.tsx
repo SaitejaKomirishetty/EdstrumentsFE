@@ -24,7 +24,7 @@ export const FieldSelector: React.FC<FieldSelectorProps> = ({
     };
 
     return (
-        <FormControl fullWidth size='small'>
+        <FormControl fullWidth size='small' sx={{ minWidth: 120 }}>
             <InputLabel>Field</InputLabel>
             <Select
                 value={value || ''}

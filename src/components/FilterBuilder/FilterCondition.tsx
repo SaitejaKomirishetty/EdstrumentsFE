@@ -1,8 +1,8 @@
 /**
  * Filter condition component representing a single filter row
  */
-import React, { useEffect, useState } from 'react';
-import { Paper, Box, IconButton, Grid } from '@mui/material';
+import React, { useMemo } from 'react';
+import { Paper, IconButton, Box } from '@mui/material';
 import { Trash2 } from 'lucide-react';
 import type {
     FilterCondition as FilterConditionType,
@@ -35,19 +35,13 @@ export const FilterCondition: React.FC<FilterConditionProps> = ({
     onChange,
     onRemove,
 }) => {
-    const [selectedFieldConfig, setSelectedFieldConfig] =
-        useState<FieldConfig | null>(null);
-
-    // Update field config when condition field changes
-    useEffect(() => {
-        if (condition.field) {
-            const config = fields.find((f) => f.name === condition.field);
-            setSelectedFieldConfig(config || null);
-        }
-    }, [condition.field, fields]);
+    // Derive selectedFieldConfig from condition.field instead of storing in state
+    const selectedFieldConfig = useMemo(
+        () => fields.find((f) => f.name === condition.field) || null,
+        [condition.field, fields],
+    );
 
     const handleFieldChange = (field: string, fieldConfig: FieldConfig) => {
-        setSelectedFieldConfig(fieldConfig);
         onChange({
             ...condition,
             field,
@@ -64,14 +58,31 @@ export const FilterCondition: React.FC<FilterConditionProps> = ({
         });
     };
 
-    const handleValueChange = (value: any) => {
+    const handleValueChange = (
+        value:
+            | string
+            | number
+            | boolean
+            | string[]
+            | DateRangeValue
+            | AmountRangeValue
+            | null,
+    ) => {
         onChange({
             ...condition,
             value,
         });
     };
 
-    const getDefaultValue = (fieldType: FieldType): any => {
+    const getDefaultValue = (
+        fieldType: FieldType,
+    ):
+        | string
+        | number
+        | boolean
+        | string[]
+        | DateRangeValue
+        | AmountRangeValue => {
         switch (fieldType) {
             case 'text':
                 return '';
@@ -169,49 +180,78 @@ export const FilterCondition: React.FC<FilterConditionProps> = ({
     };
 
     return (
-        <Paper elevation={1} sx={{ p: 2, mb: 2 }}>
-            <Grid container spacing={2} alignItems='flex-start'>
-                <Grid item xs={12} sm={3}>
+        <Paper
+            elevation={0}
+            sx={{
+                p: 2.5,
+                mb: 2,
+                border: '1px solid #e2e8f0',
+                borderRadius: 2,
+                transition: 'all 0.2s ease-in-out',
+                '&:hover': {
+                    boxShadow:
+                        '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+                    borderColor: '#cbd5e1',
+                },
+            }}
+        >
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: { xs: 'column', md: 'row' },
+                    gap: 2,
+                    alignItems: { xs: 'stretch', md: 'flex-start' },
+                    width: '100%',
+                }}
+            >
+                <Box sx={{ width: { xs: '100%', md: '220px' }, flexShrink: 0 }}>
                     <FieldSelector
                         value={condition.field}
                         onChange={handleFieldChange}
                         fields={fields}
                     />
-                </Grid>
+                </Box>
 
-                <Grid item xs={12} sm={3}>
+                <Box sx={{ width: { xs: '100%', md: '180px' }, flexShrink: 0 }}>
                     <OperatorSelector
                         value={condition.operator as Operator}
                         onChange={handleOperatorChange}
                         operators={selectedFieldConfig?.operators || []}
                         disabled={!condition.field}
                     />
-                </Grid>
+                </Box>
 
-                <Grid item xs={12} sm={5}>
+                <Box sx={{ flex: 1, minWidth: { xs: '100%', md: '200px' } }}>
                     {renderValueInput()}
-                </Grid>
+                </Box>
 
-                <Grid
-                    item
-                    xs={12}
-                    sm={1}
+                <Box
                     sx={{
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        alignSelf: { xs: 'flex-end', md: 'flex-start' },
+                        mt: { xs: 1, md: 0.5 },
+                        width: { xs: 'auto', md: '40px' },
                     }}
                 >
                     <IconButton
                         onClick={onRemove}
                         size='small'
-                        color='error'
+                        sx={{
+                            color: '#ef4444',
+                            '&:hover': {
+                                background: '#fef2f2',
+                                transform: 'scale(1.1)',
+                            },
+                            transition: 'all 0.2s ease-in-out',
+                        }}
                         aria-label='Remove filter'
                     >
                         <Trash2 size={18} />
                     </IconButton>
-                </Grid>
-            </Grid>
+                </Box>
+            </Box>
         </Paper>
     );
 };

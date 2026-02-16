@@ -24,7 +24,38 @@ interface DataTableProps {
 }
 
 type SortDirection = 'asc' | 'desc';
-type SortableColumn = keyof Employee | 'address.city' | 'address.state';
+type SortableColumn =
+    | keyof Employee
+    | 'address.city'
+    | 'address.state'
+    | 'address.country';
+
+// TableHeaderCell component defined outside to prevent recreation on every render
+interface TableHeaderCellProps {
+    column: SortableColumn;
+    label: string;
+    sortColumn: SortableColumn;
+    sortDirection: SortDirection;
+    onSort: (column: SortableColumn) => void;
+}
+
+const TableHeaderCell: React.FC<TableHeaderCellProps> = ({
+    column,
+    label,
+    sortColumn,
+    sortDirection,
+    onSort,
+}) => (
+    <TableCell>
+        <TableSortLabel
+            active={sortColumn === column}
+            direction={sortColumn === column ? sortDirection : 'asc'}
+            onClick={() => onSort(column)}
+        >
+            <strong>{label}</strong>
+        </TableSortLabel>
+    </TableCell>
+);
 
 export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
     const [sortColumn, setSortColumn] = useState<SortableColumn>('id');
@@ -41,8 +72,8 @@ export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
 
     const sortedData = useMemo(() => {
         const sorted = [...data].sort((a, b) => {
-            let aValue: any;
-            let bValue: any;
+            let aValue: string | number | boolean | string[];
+            let bValue: string | number | boolean | string[];
 
             if (sortColumn === 'address.city') {
                 aValue = a.address.city;
@@ -50,9 +81,12 @@ export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
             } else if (sortColumn === 'address.state') {
                 aValue = a.address.state;
                 bValue = b.address.state;
+            } else if (sortColumn === 'address.country') {
+                aValue = a.address.country;
+                bValue = b.address.country;
             } else {
-                aValue = a[sortColumn as keyof Employee];
-                bValue = b[sortColumn as keyof Employee];
+                aValue = a[sortColumn as Exclude<keyof Employee, 'address'>];
+                bValue = b[sortColumn as Exclude<keyof Employee, 'address'>];
             }
 
             // Handle different data types
@@ -86,21 +120,6 @@ export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
         });
     };
 
-    const TableHeaderCell: React.FC<{
-        column: SortableColumn;
-        label: string;
-    }> = ({ column, label }) => (
-        <TableCell>
-            <TableSortLabel
-                active={sortColumn === column}
-                direction={sortColumn === column ? sortDirection : 'asc'}
-                onClick={() => handleSort(column)}
-            >
-                <strong>{label}</strong>
-            </TableSortLabel>
-        </TableCell>
-    );
-
     if (data.length === 0) {
         return (
             <Paper elevation={2} sx={{ p: 4 }}>
@@ -121,7 +140,10 @@ export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
     }
 
     return (
-        <Paper elevation={2}>
+        <Paper
+            elevation={2}
+            sx={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}
+        >
             <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider' }}>
                 <Typography variant='body1'>
                     Showing <strong>{data.length}</strong> of{' '}
@@ -129,42 +151,105 @@ export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
                 </Typography>
             </Box>
 
-            <TableContainer sx={{ maxHeight: 600 }}>
-                <Table stickyHeader size='small'>
+            <TableContainer
+                sx={{ maxHeight: 600, width: '100%', overflowX: 'auto' }}
+            >
+                <Table stickyHeader size='small' width={'100%'}>
                     <TableHead>
                         <TableRow>
-                            <TableHeaderCell column='id' label='ID' />
-                            <TableHeaderCell column='name' label='Name' />
-                            <TableHeaderCell column='email' label='Email' />
+                            <TableHeaderCell
+                                column='id'
+                                label='ID'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
+                            <TableHeaderCell
+                                column='name'
+                                label='Name'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
+                            <TableHeaderCell
+                                column='email'
+                                label='Email'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
                             <TableHeaderCell
                                 column='department'
                                 label='Department'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
                             />
-                            <TableHeaderCell column='role' label='Role' />
-                            <TableHeaderCell column='salary' label='Salary' />
+                            <TableHeaderCell
+                                column='role'
+                                label='Role'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
+                            <TableHeaderCell
+                                column='salary'
+                                label='Salary'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
                             <TableHeaderCell
                                 column='joinDate'
                                 label='Join Date'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
                             />
-                            <TableHeaderCell column='isActive' label='Status' />
+                            <TableHeaderCell
+                                column='isActive'
+                                label='Status'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
                             <TableCell>
                                 <strong>Skills</strong>
                             </TableCell>
                             <TableHeaderCell
                                 column='address.city'
                                 label='City'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
                             />
                             <TableHeaderCell
                                 column='address.state'
                                 label='State'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
+                            />
+                            <TableHeaderCell
+                                column='address.country'
+                                label='Country'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
                             />
                             <TableHeaderCell
                                 column='projects'
                                 label='Projects'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
                             />
                             <TableHeaderCell
                                 column='performanceRating'
                                 label='Rating'
+                                sortColumn={sortColumn}
+                                sortDirection={sortDirection}
+                                onSort={handleSort}
                             />
                         </TableRow>
                     </TableHead>
@@ -233,6 +318,9 @@ export const DataTable: React.FC<DataTableProps> = ({ data, totalCount }) => {
                                 </TableCell>
                                 <TableCell>{employee.address.city}</TableCell>
                                 <TableCell>{employee.address.state}</TableCell>
+                                <TableCell>
+                                    {employee.address.country}
+                                </TableCell>
                                 <TableCell align='center'>
                                     {employee.projects}
                                 </TableCell>

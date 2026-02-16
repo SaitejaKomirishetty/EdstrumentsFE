@@ -65,26 +65,64 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
     };
 
     return (
-        <Paper elevation={2} sx={{ p: 3, mb: 3 }}>
+        <Paper
+            elevation={0}
+            sx={{
+                p: 3,
+                mb: 3,
+                background: 'white',
+                borderRadius: 3,
+                boxShadow:
+                    '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+            }}
+        >
             <Box
                 sx={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    flexWrap: { xs: 'wrap', sm: 'nowrap' },
+                    gap: 2,
                     mb: 3,
+                    pb: 2,
+                    borderBottom: '2px solid',
+                    borderImage: 'linear-gradient(90deg, #6366f1, #ec4899) 1',
                 }}
             >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Filter size={24} />
-                    <Typography variant='h6'>Filters</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                    <Box
+                        sx={{
+                            background: '#6366f1',
+                            borderRadius: 2,
+                            p: 1,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <Filter size={24} color='white' />
+                    </Box>
+                    <Typography
+                        variant='h6'
+                        sx={{ fontWeight: 700, color: '#1e293b' }}
+                    >
+                        Filters
+                    </Typography>
                 </Box>
 
-                <Box sx={{ display: 'flex', gap: 2 }}>
+                <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
                     <Button
                         variant='outlined'
                         startIcon={<Plus size={18} />}
                         onClick={handleAddFilter}
                         size='small'
+                        sx={{
+                            borderWidth: 2,
+                            '&:hover': {
+                                borderWidth: 2,
+                                transform: 'translateY(-1px)',
+                            },
+                        }}
                     >
                         Add Filter
                     </Button>
@@ -97,6 +135,13 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                                 startIcon={<Trash size={18} />}
                                 onClick={handleClearAll}
                                 size='small'
+                                sx={{
+                                    borderWidth: 2,
+                                    '&:hover': {
+                                        borderWidth: 2,
+                                        transform: 'translateY(-1px)',
+                                    },
+                                }}
                             >
                                 Clear All
                             </Button>
@@ -105,6 +150,12 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
                                 variant='contained'
                                 onClick={handleApplyFilters}
                                 size='small'
+                                sx={{
+                                    background: '#6366f1',
+                                    '&:hover': {
+                                        background: '#4f46e5',
+                                    },
+                                }}
                             >
                                 Apply Filters
                             </Button>
@@ -115,9 +166,20 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
 
             {conditions.length === 0 ? (
                 <Box
-                    sx={{ textAlign: 'center', py: 4, color: 'text.secondary' }}
+                    sx={{
+                        textAlign: 'center',
+                        py: 6,
+                        px: 3,
+                        background: '#f1f5f9',
+                        borderRadius: 2,
+                        border: '2px dashed #cbd5e1',
+                    }}
                 >
-                    <Typography variant='body1'>
+                    <Typography
+                        variant='body1'
+                        color='text.secondary'
+                        sx={{ fontWeight: 500 }}
+                    >
                         No filters applied. Click "Add Filter" to get started.
                     </Typography>
                 </Box>

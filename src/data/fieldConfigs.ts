@@ -26,6 +26,18 @@ const cities = [
     'Portland',
 ];
 const states = ['CA', 'NY', 'TX', 'WA', 'MA', 'IL', 'CO', 'GA', 'OR'];
+const countries = [
+    'USA',
+    'India',
+    'UK',
+    'Canada',
+    'Australia',
+    'Germany',
+    'France',
+    'Japan',
+    'China',
+    'Brazil',
+];
 const skills = [
     'React',
     'TypeScript',
@@ -137,6 +149,17 @@ export const fieldConfigs: FieldConfig[] = [
         operators: ['is', 'isNot'],
         options: states.map((state) => ({ label: state, value: state })),
         path: 'address.state',
+    },
+    {
+        name: 'address.country',
+        label: 'Country',
+        type: FieldType.SINGLE_SELECT,
+        operators: ['is', 'isNot'],
+        options: countries.map((country) => ({
+            label: country,
+            value: country,
+        })),
+        path: 'address.country',
     },
     {
         name: 'projects',

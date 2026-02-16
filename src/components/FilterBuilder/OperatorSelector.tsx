@@ -20,7 +20,12 @@ export const OperatorSelector: React.FC<OperatorSelectorProps> = ({
     disabled = false,
 }) => {
     return (
-        <FormControl fullWidth size='small' disabled={disabled}>
+        <FormControl
+            fullWidth
+            size='small'
+            disabled={disabled}
+            sx={{ minWidth: 120 }}
+        >
             <InputLabel>Operator</InputLabel>
             <Select
                 value={value || ''}
